@@ -80,9 +80,9 @@
                 </div>
 
             </div>
-
+            
             @endforeach
-
+         
         </div>
 
         @if($sliders->count() > 1)
@@ -110,6 +110,8 @@
     </div>
 
     @endif
+
+    
 
 </div>
 
@@ -170,107 +172,56 @@
 
 <section class="py-5">
     <div class="container">
+
         <div class="text-center mb-5">
-            <h2 class="fw-bold">Our Product Categories</h2>
-            <p class="text-muted">Explore our wide range of quality stationery and office supplies.</p>
+            <h2 class="fw-bold">
+                Our Product Categories
+            </h2>
+
+            <p class="text-muted">
+                Explore our wide range of quality products.
+            </p>
         </div>
-        <div class="g-4 row">
-            <div class="col-md-3 col-sm-6">
-                <div class="h-100 text-center shadow-sm card" style="min-height: 280px;">
-                    <div class="d-flex flex-column align-items-center text-center card-body">
-                        <div class="mt-auto text-primary" style="font-size: 50px;"><svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text" aria-hidden="true">
-                                <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path>
-                                <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
-                                <path d="M10 9H8"></path>
-                                <path d="M16 13H8"></path>
-                                <path d="M16 17H8"></path>
-                            </svg></div>
-                        <div class="mt-auto card-title h5">Bank Stationery</div>
-                        <p class="small text-muted mt-auto card-text">Explore products in this category.</p><a role="button" tabindex="0" href="/products/bank-stationery" class="mt-auto btn btn-outline-primary">View Products</a>
+
+        <div class="row g-4">
+
+            @foreach($categories as $category)
+
+            <div class="col-lg-3 col-md-4 col-sm-6">
+
+                <div class="card border-0 shadow h-100">
+
+                    <img src="{{ asset('uploads/category/'.$category->category_image) }}"
+                         class="card-img-top"
+                         style="height:200px;object-fit:cover;">
+
+                    <div class="card-body text-center">
+
+                        <h5>
+                            {{ $category->category_name }}
+                        </h5>
+
+                        <p>
+                            {{ Str::limit($category->category_description,50) }}
+                        </p>
+
+                        <a href="{{ route('category.products',$category->id) }}"
+                           class="btn btn-primary">
+
+                           View Products
+
+                        </a>
+
                     </div>
+
                 </div>
+
             </div>
-            <div class="col-md-3 col-sm-6">
-                <div class="h-100 text-center shadow-sm card" style="min-height: 280px;">
-                    <div class="d-flex flex-column align-items-center text-center card-body">
-                        <div class="mt-auto text-primary" style="font-size: 50px;"><svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase" aria-hidden="true">
-                                <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                                <rect width="20" height="14" x="2" y="6" rx="2"></rect>
-                            </svg></div>
-                        <div class="mt-auto card-title h5">Corporate Stationery</div>
-                        <p class="small text-muted mt-auto card-text">Explore products in this category.</p><a role="button" tabindex="0" href="/products/corporate-stationery" class="mt-auto btn btn-outline-primary">View Products</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-sm-6">
-                <div class="h-100 text-center shadow-sm card" style="min-height: 280px;">
-                    <div class="d-flex flex-column align-items-center text-center card-body">
-                        <div class="mt-auto text-primary" style="font-size: 50px;"></div>
-                        <div class="mt-auto card-title h5">Office Essentials</div>
-                        <p class="small text-muted mt-auto card-text">Explore products in this category.</p><a role="button" tabindex="0" href="/products/office-essentials" class="mt-auto btn btn-outline-primary">View Products</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-sm-6">
-                <div class="h-100 text-center shadow-sm card" style="min-height: 280px;">
-                    <div class="d-flex flex-column align-items-center text-center card-body">
-                        <div class="mt-auto text-primary" style="font-size: 50px;"><svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package" aria-hidden="true">
-                                <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path>
-                                <path d="M12 22V12"></path>
-                                <polyline points="3.29 7 12 12 20.71 7"></polyline>
-                                <path d="m7.5 4.27 9 5.15"></path>
-                            </svg></div>
-                        <div class="mt-auto card-title h5">Retail Stationery</div>
-                        <p class="small text-muted mt-auto card-text">Explore products in this category.</p><a role="button" tabindex="0" href="/products/retail-stationery" class="mt-auto btn btn-outline-primary">View Products</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-sm-6">
-                <div class="h-100 text-center shadow-sm card" style="min-height: 280px;">
-                    <div class="d-flex flex-column align-items-center text-center card-body">
-                        <div class="mt-auto text-primary" style="font-size: 50px;"><svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-briefcase" aria-hidden="true">
-                                <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-                                <rect width="20" height="14" x="2" y="6" rx="2"></rect>
-                            </svg></div>
-                        <div class="mt-auto card-title h5">Business Stationery</div>
-                        <p class="small text-muted mt-auto card-text">Explore products in this category.</p><a role="button" tabindex="0" href="/products/business-stationery" class="mt-auto btn btn-outline-primary">View Products</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-sm-6">
-                <div class="h-100 text-center shadow-sm card" style="min-height: 280px;">
-                    <div class="d-flex flex-column align-items-center text-center card-body">
-                        <div class="mt-auto text-primary" style="font-size: 50px;"><svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open" aria-hidden="true">
-                                <path d="M12 7v14"></path>
-                                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
-                            </svg></div>
-                        <div class="mt-auto card-title h5">Educational Stationery</div>
-                        <p class="small text-muted mt-auto card-text">Explore products in this category.</p><a role="button" tabindex="0" href="/products/educational-stationery" class="mt-auto btn btn-outline-primary">View Products</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-sm-6">
-                <div class="h-100 text-center shadow-sm card" style="min-height: 280px;">
-                    <div class="d-flex flex-column align-items-center text-center card-body">
-                        <div class="mt-auto text-primary" style="font-size: 50px;"></div>
-                        <div class="mt-auto card-title h5">Envelopes</div>
-                        <p class="small text-muted mt-auto card-text">Explore products in this category.</p><a role="button" tabindex="0" href="/products/envelopes" class="mt-auto btn btn-outline-primary">View Products</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3 col-sm-6">
-                <div class="h-100 text-center shadow-sm card" style="min-height: 280px;">
-                    <div class="d-flex flex-column align-items-center text-center card-body">
-                        <div class="mt-auto text-primary" style="font-size: 50px;"><svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user" aria-hidden="true">
-                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="12" cy="7" r="4"></circle>
-                            </svg></div>
-                        <div class="mt-auto card-title h5">Accessories</div>
-                        <p class="small text-muted mt-auto card-text">Explore products in this category.</p><a role="button" tabindex="0" href="/products/accessories" class="mt-auto btn btn-outline-primary">View Products</a>
-                    </div>
-                </div>
-            </div>
+
+            @endforeach
+
         </div>
+
     </div>
 </section>
 

@@ -260,12 +260,12 @@
             <ul class="list-unstyled">
 
                 <li class="active">
-                    <a href="{{ url('admin/dashboard') }}">
+                    <a href="{{ route('admin.index') }}">
                         <i class="fa fa-home"></i> Dashboard
                     </a>
                 </li>
 
-                <li>
+                <!-- <li>
                     <a href="{{ url('add_category') }}">
                         <i class="fa fa-list"></i> Categories
                     </a>
@@ -289,7 +289,19 @@
                             </a>
                         </li>
                     </ul>
+                </li> -->
+                <li>
+                    <a href="{{ route('category.index') }}">
+                        <i class="fa fa-list"></i> Categories
+                    </a>
                 </li>
+
+                <li>
+                    <a href="{{ route('product.index') }}">
+                        <i class="fa fa-list"></i> Products
+                    </a>
+                </li>
+
                 <li>
                     <a href="{{ route('slider.index') }}">
                         <i class="fa fa-image"></i>
@@ -304,11 +316,7 @@
                     </a>
                 </li>
 
-                <li>
-                    <a href="{{ url('view_orders') }}">
-                        <i class="fa fa-shopping-cart"></i> Orders
-                    </a>
-                </li>
+           
 
                 <li>
                     <a href="{{ url('view_contact') }}">
@@ -320,6 +328,19 @@
                     <a href="{{ url('review') }}">
                         <i class="fa fa-star"></i> Reviews
                     </a>
+                </li>
+
+                <li class="nav-item">
+
+                    <a href="{{ route('admin.orders') }}"
+                        class="nav-link">
+
+                        <i class="fas fa-shopping-cart me-2"></i>
+
+                        Orders
+
+                    </a>
+
                 </li>
 
             </ul>

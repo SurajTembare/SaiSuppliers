@@ -29,4 +29,9 @@ class ContactController extends Controller
             $contacts = Contact::all();
             return view('admin.contacts', compact('contacts'));
         }
+
+        public function contactus()
+        {
+            return view('website.contactus');
+        }
 }
