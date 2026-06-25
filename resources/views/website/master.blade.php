@@ -262,7 +262,7 @@
                     <h4 class="footer-title">My Account</h4>
 
                     <ul class="footer-links">
-                        <li><a href="">My Account</a></li>
+                        <li><a href="{{ route('account.dashboard') }}">My Account</a></li>
                         <li><a href="{{ route('cart.index') }}">Cart</a></li>
                         <li> <a href="{{ route('wishlist.index') }}">Wishlist</a></li>
                         <li><a href="{{ url('/aboutus') }}">About</a></li>

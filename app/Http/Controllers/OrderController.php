@@ -120,6 +120,8 @@ public function myOrders()
     );
 }
 
+
+
 public function myOrderDetails($id)
 {
     $order = Order::with('items.product')

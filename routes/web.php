@@ -12,6 +12,8 @@ use App\Http\Controllers\WebsiteController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\MyAccountController;
+ use App\Http\Controllers\ShippingAddressController;
 
 Route::get('/', [FrontEndController::class, 'index'])->name('index');
 Route::get('/about', [FrontEndController::class, 'about'])->name('about');
@@ -131,6 +133,46 @@ Route::get('/my-order/{id}', [OrderController::class, 'myOrderDetails'])
     ->name('my.order.details');
 Route::get('/invoice/{id}',  [OrderController::class, 'invoice'])->name('invoice');
 Route::get( '/invoice-pdf/{id}', [OrderController::class,'downloadInvoice'])->name('invoice.pdf');
+
+Route::get('/my-account', [MyAccountController::class,'dashboard'])
+    ->name('account.dashboard');
+
+Route::get('/my-account/orders', [MyAccountController::class,'orders'])
+    ->name('account.orders');
+
+Route::get('/my-account/profile', [MyAccountController::class,'profile'])
+    ->name('account.profile');
+
+Route::get('/my-account/address', [MyAccountController::class,'address'])
+    ->name('account.address');
+
+// Route::get('/my-account/shipping', [MyAccountController::class,'shipping'])
+//     ->name('account.shipping');
+
+Route::get('/my-account/password', [MyAccountController::class,'password'])
+    ->name('account.password');
    
+
+   
+
+Route::get('/shipping-address',[ShippingAddressController::class,'index']) ->name('shipping.index');
+    
+   
+
+Route::get('/shipping-address/create',  [ShippingAddressController::class,'create'])->name('shipping.create');
+Route::post('/shipping-address/store', [ShippingAddressController::class,'store']) ->name('shipping.store');
+Route::get('/shipping-address/delete/{id}',[ShippingAddressController::class,'delete']) ->name('shipping.delete');
+Route::get('/shipping-address/edit/{id}', [ShippingAddressController::class,'edit']) ->name('shipping.edit');
+Route::post('/shipping-address/update/{id}', [ShippingAddressController::class,'update']) ->name('shipping.update');
+   
+
+   
+  
+    
+
+   
+   
+
+    
    
 
