@@ -186,18 +186,157 @@
                     <span class="fa fa-bars text-primary"></span>
                 </button>
                 <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
-                    <div class="navbar-nav mx-auto" style="font-size: 100px;font-weight: 500;">
-                        <a href="/website/index" class="nav-item nav-link active">Home</a>
-                        <a href="/aboutus" class="nav-item nav-link">About Us</a>
-                        <a href="/website/products" class="nav-item nav-link">Products</a>
-                        <!-- <a href="/clients" class="nav-item nav-link">Our Clients</a> -->
 
-                        <a href="/contactus" class="nav-item nav-link">Contact</a>
+    <div class="navbar-nav mx-auto">
 
+        <a href="{{ route('website.index') }}"
+            class="nav-item nav-link {{ request()->routeIs('website.index') ? 'active' : '' }}">
 
+            Home
 
-                    </div>
-                </div>
+        </a>
+
+        <a href="{{ route('aboutus') }}"
+            class="nav-item nav-link {{ request()->routeIs('aboutus') ? 'active' : '' }}">
+
+            About Us
+
+        </a>
+
+        <a href="{{ route('website.product') }}"
+            class="nav-item nav-link {{ request()->routeIs('website.product') ? 'active' : '' }}">
+
+            Products
+
+        </a>
+
+        <a href="{{ route('contactus') }}"
+            class="nav-item nav-link {{ request()->routeIs('contactus') ? 'active' : '' }}">
+
+            Contact
+
+        </a>
+
+    </div>
+
+    <div class="d-flex align-items-center">
+
+        @auth
+
+            <a href="{{ route('wishlist.index') }}"
+                class="btn btn-light position-relative me-2">
+
+                <i class="fas fa-heart text-danger"></i>
+
+            </a>
+
+            <a href="{{ route('cart.index') }}"
+                class="btn btn-light position-relative me-3">
+
+                <i class="fas fa-shopping-cart text-primary"></i>
+
+            </a>
+
+            <div class="dropdown">
+
+                <button
+                    class="btn btn-primary dropdown-toggle"
+                    data-bs-toggle="dropdown">
+
+                    <i class="fas fa-user-circle me-2"></i>
+
+                    {{ Auth::user()->name }}
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{{ route('account.dashboard') }}">
+
+                            <i class="fas fa-user me-2"></i>
+
+                            My Account
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{{ route('account.orders') }}">
+
+                            <i class="fas fa-shopping-bag me-2"></i>
+
+                            My Orders
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a class="dropdown-item"
+                            href="{{ route('shipping.index') }}">
+
+                            <i class="fas fa-map-marker-alt me-2"></i>
+
+                            Shipping Address
+
+                        </a>
+
+                    </li>
+
+                    <li><hr class="dropdown-divider"></li>
+
+                    <li>
+
+                        <form action="{{ route('logout') }}"
+                            method="POST">
+
+                            @csrf
+
+                            <button
+                                class="dropdown-item text-danger">
+
+                                <i class="fas fa-sign-out-alt me-2"></i>
+
+                                Logout
+
+                            </button>
+
+                        </form>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        @else
+
+            <a href="{{ route('login') }}"
+                class="btn btn-outline-primary me-2">
+
+                Login
+
+            </a>
+
+            <a href="{{ route('register') }}"
+                class="btn btn-primary">
+
+                Register
+
+            </a>
+
+        @endauth
+
+    </div>
+
+</div>
 
             </nav>
         </div>
@@ -260,15 +399,72 @@
                 <!-- Quick Links -->
                 <div class="col-lg-3 col-md-6 mb-4">
                     <h4 class="footer-title">My Account</h4>
+<ul class="footer-links">
 
-                    <ul class="footer-links">
-                        <li><a href="{{ route('account.dashboard') }}">My Account</a></li>
-                        <li><a href="{{ route('cart.index') }}">Cart</a></li>
-                        <li> <a href="{{ route('wishlist.index') }}">Wishlist</a></li>
-                        <li><a href="{{ url('/aboutus') }}">About</a></li>
-                        <li><a href="{{ url('/contactus') }}">contact</a></li>
-                        <li><a href="#">Online Shop →</a></li>
-                    </ul>
+    @guest
+
+    <li>
+        <a href="{{ route('login') }}">
+            Login
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ route('register') }}">
+            Register
+        </a>
+    </li>
+
+    @endguest
+
+
+    @auth
+
+    <li>
+        <a href="{{ route('account.dashboard') }}">
+            My Account
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ route('account.orders') }}">
+            My Orders
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ route('cart.index') }}">
+            Cart
+        </a>
+    </li>
+
+    <li>
+        <a href="{{ route('wishlist.index') }}">
+            Wishlist
+        </a>
+    </li>
+
+    <li>
+
+        <form method="POST"
+              action="{{ route('logout') }}">
+
+            @csrf
+
+            <button
+                class="btn btn-link p-0 text-white text-decoration-none">
+
+                Logout
+
+            </button>
+
+        </form>
+
+    </li>
+
+    @endauth
+
+</ul>
                 </div>
 
                 <div class="col-lg-3 col-md-6 mb-4">

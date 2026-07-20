@@ -223,10 +223,12 @@
                 </div>
 
                 <div>
-                    <form method="POST" action="">
+                    <form method="POST" action="{{ route('admin.logout') }}">
                         @csrf
+
                         <button type="submit" class="logout-btn">
-                            <i class="fa fa-sign-out"></i> Logout
+                            <i class="fa fa-sign-out"></i>
+                            Logout
                         </button>
                     </form>
                 </div>
@@ -316,10 +318,10 @@
                     </a>
                 </li>
 
-           
+
 
                 <li>
-                    <a href="{{ url('view_contact') }}">
+                    <a href="{{ route('admin.contacts') }}">
                         <i class="fa fa-envelope"></i> Contact
                     </a>
                 </li>

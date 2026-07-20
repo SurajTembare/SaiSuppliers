@@ -1,164 +1,212 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Cart;
 use App\Models\Order;
 use App\Models\OrderItem;
+use App\Models\ShippingAddress;
 use Barryvdh\DomPDF\Facade\Pdf;
-
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
+    // ===========================
+    // Checkout
+    // ===========================
     public function checkout()
-{
-    $carts = Cart::with('product')->get();
-
-    return view(
-        'website.checkout',
-        compact('carts')
-    );
-}
-
-public function store(Request $request)
-{
-    $carts = Cart::with('product')->get();
-
-    $total = 0;
-
-    foreach($carts as $cart)
     {
-        $total +=
-        $cart->product->price *
-        $cart->quantity;
+        $carts = Cart::with('product')
+            ->where('user_id', Auth::id())
+            ->get();
+
+        $addresses = ShippingAddress::where('user_id', Auth::id())
+            ->orderByDesc('is_default')
+            ->get();
+
+        return view('website.checkout', compact('carts', 'addresses'));
     }
-           $order = Order::create([
 
-        'customer_name'=>$request->customer_name,
-
-        'mobile'=>$request->mobile,
-
-        'address'=>$request->address,
-
-        'total_amount'=>$total,
-
-        'payment_method'=>$request->payment_method,
-
-        'payment_status'=>'Pending',
-
-        'order_status'=>'Pending'
-    ]);
-
-       foreach($carts as $cart)
+    // ===========================
+    // Place Order
+    // ===========================
+    public function store(Request $request)
     {
-        OrderItem::create([
-
-            'order_id'=>$order->id,
-
-            'product_id'=>$cart->product_id,
-
-            'quantity'=>$cart->quantity,
-
-            'price'=>$cart->product->price
+        $request->validate([
+            'shipping_address_id' => 'required|exists:shipping_addresses,id',
+            'payment_method' => 'required',
         ]);
+
+        $shipping = ShippingAddress::where('id', $request->shipping_address_id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $carts = Cart::with('product')
+            ->where('user_id', Auth::id())
+            ->get();
+
+        if ($carts->isEmpty()) {
+            return back()->with('error', 'Your cart is empty.');
+        }
+
+        $total = 0;
+
+        foreach ($carts as $cart) {
+
+            $total += $cart->product->price * $cart->quantity;
+
+        }
+
+        // Create Order
+        $order = Order::create([
+
+            'user_id' => Auth::id(),
+
+            'customer_name' => $shipping->name,
+
+            'mobile' => $shipping->mobile,
+
+            'address' => $shipping->address . ', ' .
+                         $shipping->taluka . ', ' .
+                         $shipping->district . ', ' .
+                         $shipping->state . ' - ' .
+                         $shipping->pincode,
+
+            'total_amount' => $total,
+
+            'payment_method' => $request->payment_method,
+
+            'payment_status' => 'Pending',
+
+            'order_status' => 'Pending',
+
+        ]);
+
+        // Save Order Items
+        foreach ($carts as $cart) {
+
+            OrderItem::create([
+
+                'order_id' => $order->id,
+
+                'product_id' => $cart->product_id,
+
+                'quantity' => $cart->quantity,
+
+                'price' => $cart->product->price,
+
+            ]);
+
+        }
+
+        // Clear Current User Cart
+        Cart::where('user_id', Auth::id())->delete();
+
+        return redirect()
+            ->route('order.success')
+            ->with('success', 'Order placed successfully.');
     }
-   Cart::truncate();
 
-    return redirect()->route(
-        'order.success'
-    );
-}
+    // ===========================
+    // Success
+    // ===========================
+    public function success()
+    {
+        return view('website.order_success');
+    }
 
-public function success()
-{
-    return view(
-        'website.order_success'
-    );
-}
+    // ===========================
+    // Admin Orders
+    // ===========================
+    public function adminOrders()
+    {
+        $orders = Order::with('user')
+            ->latest()
+            ->get();
 
-public function adminOrders()
-{
-    $orders = Order::latest()->get();
+        return view('admin.order.index', compact('orders'));
+    }
 
-    return view(
-        'admin.order.index',
-        compact('orders')
-    );
-}
+    // ===========================
+    // Admin Order Details
+    // ===========================
+    public function orderDetails($id)
+    {
+        $order = Order::with('user', 'items.product')
+            ->findOrFail($id);
 
-public function orderDetails($id)
-{
-    $order = Order::with(
-        'items.product'
-    )->findOrFail($id);
+        return view('admin.order.details', compact('order'));
+    }
 
-    return view(
-        'admin.order.details',
-        compact('order')
-    );
-}
+    // ===========================
+    // Change Status
+    // ===========================
+    public function changeStatus(Request $request, $id)
+    {
+        $request->validate([
+            'order_status' => 'required'
+        ]);
 
-public function changeStatus(Request $request,$id)
-{
-    $order = Order::findOrFail($id);
+        $order = Order::findOrFail($id);
 
-    $order->order_status = $request->order_status;
-   
+        $order->order_status = $request->order_status;
 
-    $order->save();
+        $order->save();
 
-    return back();
-}
+        return back()->with('success', 'Order status updated successfully.');
+    }
 
-public function myOrders()
-{
-    $orders = Order::latest()->get();
+    // ===========================
+    // My Orders
+    // ===========================
+    public function myOrders()
+    {
+        $orders = Order::where('user_id', Auth::id())
+            ->latest()
+            ->get();
 
-    return view(
-        'website.my_orders',
-        compact('orders')
-    );
-}
+        return view('website.my_orders', compact('orders'));
+    }
 
+    // ===========================
+    // My Order Details
+    // ===========================
+    public function myOrderDetails($id)
+    {
+        $order = Order::where('user_id', Auth::id())
+            ->with('items.product')
+            ->findOrFail($id);
 
+        return view('website.order_details', compact('order'));
+    }
 
-public function myOrderDetails($id)
-{
-    $order = Order::with('items.product')
-        ->findOrFail($id);
+    // ===========================
+    // Invoice
+    // ===========================
+    public function invoice($id)
+    {
+        $order = Order::where('user_id', Auth::id())
+            ->with('items.product')
+            ->findOrFail($id);
 
-    return view(
-        'website.order_details',
-        compact('order')
-    );
-}
+        return view('website.invoice', compact('order'));
+    }
 
-public function invoice($id)
-{
-    $order = Order::with(
-        'items.product'
-    )->findOrFail($id);
+    // ===========================
+    // Download Invoice
+    // ===========================
+    public function downloadInvoice($id)
+    {
+        $order = Order::where('user_id', Auth::id())
+            ->with('items.product')
+            ->findOrFail($id);
 
-    return view(
-        'website.invoice',
-        compact('order')
-    );
-}
+        $pdf = Pdf::loadView(
+            'website.invoice_pdf',
+            compact('order')
+        );
 
-public function downloadInvoice($id)
-{
-    $order = Order::with('items.product')
-        ->findOrFail($id);
-
-    $pdf = Pdf::loadView(
-        'website.invoice_pdf',
-        compact('order')
-    );
-
-    $pdf->setPaper('a4', 'portrait');
-
-    return $pdf->download(
-        'Invoice-'.$order->id.'.pdf'
-    );
-}
+        return $pdf->download('Invoice-' . $order->id . '.pdf');
+    }
 }

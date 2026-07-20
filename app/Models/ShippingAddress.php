@@ -16,7 +16,8 @@ class ShippingAddress extends Model
         'district',
         'taluka',
         'address',
-        'address_type'
+        'address_type',
+        'is_default'
 
     ];
 }

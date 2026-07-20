@@ -5,62 +5,92 @@ namespace App\Http\Controllers;
 use App\Models\Cart;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class CartController extends Controller
 {
+    /**
+     * Add Product To Cart
+     */
     public function add(Request $request, $id)
     {
         $product = Product::findOrFail($id);
 
-        $cart = Cart::where(
-            'product_id',
-            $id
-        )->first();
+        $quantity = $request->quantity ?? 1;
 
-        if($cart)
-        {
-            $cart->quantity += $request->quantity ?? 1;
+        // Check product already exists in current user's cart
+        $cart = Cart::where('user_id', Auth::id())
+                    ->where('product_id', $id)
+                    ->first();
+
+        if ($cart) {
+
+            $cart->quantity += $quantity;
 
             $cart->save();
-        }
-        else
-        {
+
+        } else {
+
             Cart::create([
-                'product_id' => $id,
-                'quantity' => $request->quantity ?? 1
+                'user_id'    => Auth::id(),
+                'product_id' => $product->id,
+                'quantity'   => $quantity,
             ]);
         }
 
         return redirect()
             ->route('cart.index')
-            ->with('success','Product added to cart');
+            ->with('success', 'Product added to cart successfully.');
     }
 
+    /**
+     * Show Current User Cart
+     */
     public function index()
     {
-        $carts = Cart::with('product')->get();
+        $carts = Cart::with('product')
+                    ->where('user_id', Auth::id())
+                    ->latest()
+                    ->get();
 
-        return view(
-            'website.cart',
-            compact('carts')
-        );
+        return view('website.cart', compact('carts'));
     }
 
+    /**
+     * Remove Cart Item
+     */
     public function remove($id)
     {
-        Cart::destroy($id);
+        $cart = Cart::where('id', $id)
+                    ->where('user_id', Auth::id())
+                    ->firstOrFail();
 
-        return back();
+        $cart->delete();
+
+        return redirect()
+            ->route('cart.index')
+            ->with('success', 'Product removed from cart.');
     }
 
+    /**
+     * Update Cart Quantity
+     */
     public function update(Request $request, $id)
-{
-    $cart = Cart::findOrFail($id);
+    {
+        $request->validate([
+            'quantity' => 'required|integer|min:1'
+        ]);
 
-    $cart->quantity = $request->quantity;
+        $cart = Cart::where('id', $id)
+                    ->where('user_id', Auth::id())
+                    ->firstOrFail();
 
-    $cart->save();
+        $cart->quantity = $request->quantity;
 
-    return back();
-}
+        $cart->save();
+
+        return redirect()
+            ->route('cart.index')
+            ->with('success', 'Cart updated successfully.');
+    }
 }

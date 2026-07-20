@@ -34,4 +34,12 @@ class ContactController extends Controller
         {
             return view('website.contactus');
         }
+
+         public function destroy($id)
+    {
+        $contact = Contact::findOrFail($id);
+        $contact->delete();
+
+        return redirect()->back()->with('success', 'Contact deleted successfully.');
+    }
 }

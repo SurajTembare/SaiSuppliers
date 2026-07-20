@@ -11,18 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('order_items', function (Blueprint $table) {
-            $table->id();
-
-    $table->unsignedBigInteger('order_id');
-
-    $table->unsignedBigInteger('product_id');
-
-    $table->integer('quantity');
-
-    $table->decimal('price',10,2);
-
-    $table->timestamps();
+        Schema::table('shipping_addresses', function (Blueprint $table) {
+            $table->boolean('is_default')
+                  ->default(false)
+                  ->after('address_type');
         });
     }
 
@@ -31,6 +23,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('order_items');
+        Schema::table('shipping_addresses', function (Blueprint $table) {
+            $table->dropColumn('is_default');
+        });
     }
 };

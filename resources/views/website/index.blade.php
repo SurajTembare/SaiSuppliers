@@ -180,46 +180,52 @@
     /* ==========================
    CLIENT LOGO SLIDER
 ========================== */
+.logo-slider{
+    width:100%;
+    overflow:hidden;
+    position:relative;
+    background:#fff;
+    padding:20px 0;
+}
 
-    .logo-slider {
-        width: 100%;
-        overflow: hidden;
-        position: relative;
-        background: #fff;
-        padding: 20px 0;
+.logo-track{
+    display:flex;
+    align-items:center;
+    gap:70px;              /* Space between logos */
+    width:max-content;
+    animation:clientslider 15s linear infinite;
+}
+
+.logo-item{
+    flex:0 0 auto;
+}
+
+.logo-item img{
+    width:280px;           /* Increase width */
+    height:160px;          /* Increase height */
+    object-fit:contain;
+    border-radius:10px;
+    background:#fff;
+    border:1px solid #ddd;
+    padding:10px;
+    transition:0.3s;
+}
+
+.logo-item img:hover{
+    transform:scale(1.05);
+}
+
+@keyframes clientslider{
+
+    0%{
+        transform:translateX(100%);
     }
 
-    .logo-track {
-        display: flex;
-        width: max-content;
-        animation: clientScroll 40s linear infinite;
+    100%{
+        transform:translateX(-100%);
     }
 
-    .logo-item {
-        flex: 0 0 auto;
-        width: 300px;
-        padding: 20px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .logo-item img {
-        max-height: 150px;
-        width: auto;
-        object-fit: contain;
-    }
-
-    @keyframes clientScroll {
-
-        0% {
-            transform: translateX(100%);
-        }
-
-        100% {
-            transform: translateX(-100%);
-        }
-    }
+}
 </style>
 
 
